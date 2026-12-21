@@ -46,8 +46,8 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"^(RUA|RODOVIA|ROD(\.|,)?) (RUA|RU?)\b(\.|,)?", "RUA") // RUA R. AZUL -> RUA AZUL
         .adicionar(r"^RUA\b(-|,|\.) *", "RUA ") // R-AZUL -> RUA AZUL
 
-        .adicionar(r"^(ROD|RDV)\b(\.|,)?", "RODOVIA")
-        .adicionar(r"^(RODOVIA|RUA) (RODOVIA|ROD|RDV)\b(\.|,)?", "RODOVIA")
+        .adicionar(r"^(ROD|RDV|RODV|RODOV|RODVIA)\b(\.|,)?", "RODOVIA")
+        .adicionar(r"^(RODOVIA|RUA) (RODOVIA|ROD|RDV|RODV|RODOV|RODVIA)\b(\.|,)?", "RODOVIA")
         .adicionar(r"^RODOVIA\b(-|,|\.) *", "RODOVIA ")
 
         // outros pra rodovia: "RO", "RO D", "ROV"
