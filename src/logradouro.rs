@@ -182,6 +182,7 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"\b(SEGUNDO|SEG\.?) TENENTE\b", "SEGUNDO-TENENTE")
         .adicionar(r"\bSOLD\b\.?", "SOLDADO")
         .adicionar(r"\bMAJ\b\.?", "MAJOR")
+        .adicionar(r"\bCDOR\b\.?", "COMENDADOR")
 
         .adicionar(r"\bPROF\b\.?", "PROFESSOR")
         .adicionar(r"\bPROFA\b\.?", "PROFESSORA")
