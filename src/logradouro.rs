@@ -148,13 +148,17 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         // títulos
         .adicionar(r"\bSTA\b\.?", "SANTA")
         .adicionar(r"\bSTO\b\.?", "SANTO")
+        .adicionar(r"\bNSRA\b\.?", "NOSSA SENHORA")
+        // Para colocar os titulo faltantes, eu fui verificando quais aparecem no CNEFE e checando
+        // aqui https://pt.wikipedia.org/wiki/T%C3%ADtulos_de_Maria
         .adicionar(r"\b(N(OS|SS?A?)?\.? S(RA|ENHORA)|(NOSSA|NSA\.?) (S(RA?)?|SEN(H(OR)?)?))\b\.?", "NOSSA SENHORA")
-        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( DE?)?|NOSSA SENHORA|NS) (FAT.*|LO?UR.*|SANTANA|GUADALUPE|NAZ.*|COP*)\b", "NOSSA SENHORA DE $7")
-        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(A|E)?)?|NOSSA SENHORA|NS) (GRACA|VITORIA|PENHA|CONCEICAO|PAZ|GUIA|AJUDA|CANDELARIA|PURIFICACAO|SAUDE|PIEDADE|ABADIA|GLORIA|SALETE|APRESENTACAO)\b", "NOSSA SENHORA DA $8")
-        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(A|E)?)?|NOSSA SENHORA D(A|E)|NS) (APA.*|AUX.*|MEDIANEIRA|CONSOLADORA)\b", "NOSSA SENHORA $9")
-        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(OS?)?)?|NOSSA SENHORA|NS) (NAVEGANTES)\b", "NOSSA SENHORA DOS $8")
-        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( DO?)?|NOSSA SENHORA|NS) (CARMO|LIVRAMENTO|RETIRO|SION|ROSARIO|PILAR|ROCIO|CAMINHO|DESTERRO|BOM CONSELHO|AMPARO|PERP.*|P.* S.*)\b", "NOSSA SENHORA DO $7")
-        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(AS?)?)?|NOSSA SENHORA|NS) (GRACAS|DORES)\b", "NOSSA SENHORA DAS $8")
+        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( DE?)?|NOSSA SENHORA|NS( DE)?) (FAT.*|LO?UR.*|SANTANA|GUADALUPE|NAZ.*|COP*|BELEM|CARAVAG?GIO|POMPEIA|APARECIDA|ASSU(N|MP)CAO|CONCEICAO|BROTAS|LA SALETT?E|LUJAN|MONTE? ?SERRAT)\b", "NOSSA SENHORA DE $8")
+        // O (DA?) é porque tem alguns casos com crase tipo nossa senhora d'Ajuda ou d'Abadia
+        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(A|E)?)?|NOSSA SENHORA|NS( DA?)?) (GRACA|VITORIA|PENHA|CONCEICAO|PAZ|GUIA|AJUDA|CANDELARIA|PURIFICACAO|SAUDE|PIEDADE|ABADIA|GLORIA|SALETE|APRESENTACAO|ANUNCIACAO|ASSU(N|MP)CAO|BOA (ESPERANCA|VIAGEM|HORA|MORTE|SORTE|NOVA|VISTA)|CONSOLACAO|CABECA|ESCADA|ENCARNACAO|ESPERANCA|ESTRELA|LAPA|LIBERTACAO|LUZ|MEDALHA MILAGROSA|NATIVIDADE|OLIVEIRA|PENA|POMPEIA|(DIVINA )?PROVIDENCIA|ROSA MISTICA|SAUDADE|SOL(I|E)DADE)\b", "NOSSA SENHORA DA $9")
+        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(A|E)?)?|NOSSA SENHORA D(A|E)|NS) (APA.*|AUX.*|MEDIANEIRA|CONSOLADORA|MENINA|(DIVINA )?PASTORA|RAINHA( DA PAZ| DOS ANJOS)?)\b", "NOSSA SENHORA $9")
+        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(OS?)?)?|NOSSA SENHORA|NS( DOS)?) (NAVEGANTES|PRAZERES|REMEDIOS)\b", "NOSSA SENHORA DOS $9")
+        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( DO?)?|NOSSA SENHORA|NS( DO)?) (CARMO|LIVRAMENTO|RETIRO|SION|ROSARIO|PILAR|ROCIO|CAMINHO|DESTERRO|BOM CONSELHO|AMPARO|PERP.*|P.* S.*|BOM PARTO|BRASIL)\b", "NOSSA SENHORA DO $8")
+        .adicionar(r"\b(N(O?S)?\.? S(R|EN(H(OR)?)?)?\.?( D(AS?)?)?|NOSSA SENHORA|NS( DAS)?) (GRACAS|DORES|ANGUSTIAS|BROTAS|CANDEIAS|LAGRIMAS|MARAVILHAS|MERCES|NEVES)\b", "NOSSA SENHORA DAS $9")
         .adicionar(r"\b(S(R|ENH?)\.?( D(OS?)?)?|SENHOR( D(OS)?)?) (BON\w*)\b", "SENHOR DO BONFIM")
         .adicionar(r"\b(S(R|ENH?)\.?( D(OS?)?)?|SENHOR( D(OS?)?)?) (BOM ?F\w*)\b", "SENHOR DO BONFIM")
         .adicionar(r"\b(S(R|ENH?)\.?( D(OS?)?)?|SENHOR) (PASS\w*|MONT\w*)\b", "SENHOR DOS $5")
