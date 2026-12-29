@@ -52,12 +52,12 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
 
         // outros pra rodovia: "RO", "RO D", "ROV"
 
-        .adicionar(r"^AV(E|N|D|DA|I)?\b(\.|,)?", "AVENIDA")
+        .adicionar(r"^AV(E|N|D|DA|EN|EIDA)?\b(\.|,)?", "AVENIDA")
         .adicionar(r"^(AVENIDA|RUA|RODOVIA) (AVENIDA|AV(E|N|D|DA|I)?)\b(\.|,)?", "AVENIDA")
         .adicionar(r"^AVENIDA\b(-|,|\.) *", "AVENIDA ")
 
         // EST pode ser estancia ou estrada. será que deveríamos assumir que é estrada mesmo?
-        .adicionar(r"^(ESTR?|ETR)\b(\.|,)?", "ESTRADA")
+        .adicionar(r"^(ESTR?|ETR|ET)\b(\.|,)?", "ESTRADA")
         .adicionar(r"^(ESTRADA|RUA|RODOVIA) (ESTRADA|ESTR?|ETR)\b(\.|,)?", "ESTRADA")
         .adicionar(r"^ESTRADA\b(-|,|\.) *", "ESTRADA ")
 
@@ -69,7 +69,7 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"^(BECO|RUA|RODOVIA) BE?CO?\b(\.|,)?", "BECO")
         .adicionar(r"^BE?CO?\b(-|,|\.) *", "BECO ")
 
-        .adicionar(r"^(TV|TR|TRV|TRVS|TRAV?)\b(\.|,)?", "TRAVESSA") // tem varios casos de TR tambem, mas varios desses sao abreviacao de TRECHO, entao eh dificil fazer uma generalizacao
+        .adicionar(r"^(TV|TR|TRV|TRVS|TVS|TRAV?)\b(\.|,)?", "TRAVESSA") // tem varios casos de TR tambem, mas varios desses sao abreviacao de TRECHO, entao eh dificil fazer uma generalizacao
         .adicionar(r"^(TRAVESSA|RODOVIA) (TRAVESSA|TV|TRV|TRAV?)\b(\.|,)?", "TRAVESSA") // nao botei RUA nas opcoes iniciais porque tem varios ruas que realmente sao RUA TRAVESSA ...
         .adicionar(r"^TRAVESSA\b(-|,|\.) *", "TRAVESSA ")
         .adicionar(r"^(TRAVESSA|RUA|RODOVIA) (TRAVESSA|TV|TRV|TRAV?)\b- *", "TRAVESSA ") // aqui ja acho que faz sentido botar o RUA porque so da match com padroes como RUA TRAVESSA-1
@@ -87,6 +87,7 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"^RODOVIA (ALAMEDA|ALA)\b- *", "ALAMEDA ") // mesmo caso acima
 
         .adicionar(r"^LOT\b(\.|,)?", "LOTEAMENTO")
+        .adicionar(r"\bLTM\b\.?", "LOTEAMENTO")
         .adicionar(r"^(LOTEAMENTO|RUA|RODOVIA) LOT\b(\.|,)?", "LOTEAMENTO")
         .adicionar(r"^LOTEAMENTO?\b(-|,|\.) *", "LOTEAMENTO ")
 
@@ -94,9 +95,13 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"^(LOCALIDADE|RUA) LOC\b(\.|,)?", "LOCALIDADE")
         .adicionar(r"^LOCALIDADE?\b(-|,|\.) *", "LOCALIDADE ")
 
-        .adicionar(r"^VLA?\b(\.|,)?", "VILA")
+        .adicionar(r"^VI?LA?\b(\.|,)?", "VILA")
         .adicionar(r"^VILA VILA\b(\.|,)?", "VILA")
         .adicionar(r"^VILA?\b(-|,|\.) *", "VILA ")
+
+        .adicionar(r"\bPOV\b\.?", "POVOADO")
+        .adicionar_com_ignorar(r"^PO\b\.?", "POVOADO", r"^PO BOX")
+        .adicionar(r"^LUG\b\.?", "LUGAREJO")
 
         .adicionar(r"^LAD\b(\.|,)?", "LADEIRA")
         .adicionar(r"^LADEIRA LADEIRA\b(\.|,)?", "LADEIRA")
@@ -114,6 +119,8 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"^(ESC)\b(\.|,)?", "ESCOLA")
         .adicionar(r"^(TUN)\b(\.|,)?", "TUNEL")
 
+        .adicionar(r"\bCRG\b\.?", "CORREGO")
+
         .adicionar(r"^DT\b(\.|,)?", "DISTRITO")
         .adicionar(r"\bDISTR?\b\.?", "DISTRITO")
         .adicionar(r"^DISTRITO DISTRITO\b(\.|,)?", "DISTRITO")
@@ -127,8 +134,8 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"^LARGO L(RG|GO)\b(\.|,)?", "LARGO")
         .adicionar(r"^LARGO?\b(-|,|\.) *", "LARGO ")
 
-        .adicionar(r"\b(LN)\.?\b", "LINHA")
-        .adicionar(r"\b(GL|GB)\.?\b", "GLEBA")
+        .adicionar(r"\b(LI?N)\.?\b", "LINHA")
+        .adicionar(r"\b(GL|GB|GLB)\.?\b", "GLEBA")
 
         // estabelecimentos
         .adicionar(r"^AER(OP)?\b(\.|,)?", "AEROPORTO") // sera que vale? tem uns casos estranhos aqui, e.g. "AER GUANANDY, 1", "AER WASHINGTON LUIZ, 3318"
@@ -138,6 +145,9 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"^COND\b(\.|,)?", "CONDOMINIO")
         .adicionar(r"^(CONDOMINIO|RODOVIA) (CONDOMINIO|COND)\b(\.|,)?", "CONDOMINIO")
 
+        .adicionar(r"^ALD\.?\b", "ALDEIA")
+
+        .adicionar(r"\bFZ\b\.?", "FAZENDA")
         .adicionar(r"^FAZ(EN?)?\b\.?", "FAZENDA")
         .adicionar(r"^(FAZENDA|RODOVIA) (FAZ(EN?)?|FAZENDA)\b(\.|,)?", "FAZENDA")
         .adicionar(r"\bFAZ(EN?)?\b\.?", "FAZENDA")
@@ -188,7 +198,7 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"\bMAJ\b\.?", "MAJOR")
         .adicionar(r"\bCDOR\b\.?", "COMENDADOR")
 
-        .adicionar(r"\bPROF\b\.?", "PROFESSOR")
+        .adicionar(r"\b(PROF|PFO)\b\.?", "PROFESSOR")
         .adicionar(r"\bPROFA\b\.?", "PROFESSORA")
         .adicionar(r"\bDR\b\.?", "DOUTOR")
         .adicionar(r"\bDRA\b\.?", "DOUTORA")
@@ -269,6 +279,10 @@ pub fn criar_padronizador_logradouros() -> Padronizador {
         .adicionar(r"\bBR\.? ?(\d{3})", "BR-$1")
         // essa aqui é complicada... AL, AP, SE, entre outras, são siglas que podem aparecer sem serem rodovias
         .adicionar(r"\b(RO|AC|AM|RR|PA|AP|TO|MA|PI|CE|RN|PB|PE|AL|SE|BA|MG|ES|RJ|SP|PR|SC|RS|MS|MT|GO|DF) ?(\d{3})", "$1-$2")
+        // Após padronizar o prefixo das rodovias, eu corrijo os zeros à esquerda.
+        .adicionar(r"^RODOVIA (RO|AC|AM|RR|PA|AP|TO|MA|PI|CE|RN|PB|PE|AL|SE|BA|MG|ES|RJ|SP|PR|SC|RS|MS|MT|GO|DF|BR)( |-)?(\d{2})\b", "RODOVIA $1-0$3")
+        // Botei de [1-9] para evitar casos como BR-0.
+        .adicionar(r"^RODOVIA (RO|AC|AM|RR|PA|AP|TO|MA|PI|CE|RN|PB|PE|AL|SE|BA|MG|ES|RJ|SP|PR|SC|RS|MS|MT|GO|DF|BR)( |-)?([1-9])\b", "RODOVIA $1-00$3")
 
         // 0 à esquerda
         .adicionar(r"(^| )0+(\d+)\b", "$1$2")
